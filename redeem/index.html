@@ -556,10 +556,14 @@
       if (bld.classList.contains('locked')) { ok.textContent = 'Start building your session first.'; return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { ok.textContent = 'Please add the email on your membership.'; $('memEmail').focus(); return; }
       btn.disabled = true; ok.textContent = 'Sending...';
-      fetch(window.REDEEM_FORM, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: 'MY SOUL PATH SESSION' + (me() ? ' - ' + me() : ''), _template: 'box', _captcha: 'false', _replyto: em, name: me() || '(not added)', email: em, session: $('sumTxt').value })
-      }).then(function (r) { return r.json(); }).then(function (j) {
+      var sp = { _subject: 'MY SOUL PATH SESSION' + (me() ? ' - ' + me() : ''), _quiz: 'Soul Path Sessions', _template: 'box', _captcha: 'false', _replyto: em, name: me() || '(not added)', email: em, session: $('sumTxt').value };
+      /* Google Sheet + inbox first (Apps Script); FormSubmit is the backup route */
+      fetch('https://script.google.com/macros/s/AKfycbzDwvOpcWt07llRjZPm5n6RZqLMEuJT7fUqZIUQ83G7mJZU-20e4oosX378EODFA42b2A/exec', { method: 'POST', body: JSON.stringify(sp) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (!j || j.success !== true) throw new Error('sheet'); return j; })
+        .catch(function () {
+          return fetch(window.REDEEM_FORM, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(sp) }).then(function (r) { return r.json(); });
+        }).then(function (j) {
         if (j && (j.success === true || j.success === 'true')) { ok.textContent = 'Sent! I’ll confirm by email within 24 hours. 💜'; }
         else { throw new Error('fail'); }
       }).catch(function () { ok.textContent = 'That didn’t send. Please use "Email it instead".'; btn.disabled = false; });
