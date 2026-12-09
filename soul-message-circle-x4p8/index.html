@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="client">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>2027 Soul Message Client Gift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, intimate, a gift from Luana's own hands
+   IDEA: a wrapped gift box that opens into oracle cards and a personal soul signature
+   PICTURE: the box, large, then gold cards rising and flipping
+   COLOUR+TYPE: Luana's night plum, gold #e3c27f, violet flame accent; Playfair Display + Jost
+   LAYOUT: one centred column; each step unfolds below the last */
+:root{color-scheme:dark;--bg:#1a0a20;--plum:#2a1233;--plum2:#3d1f47;--plum3:#5b2f6b;--violet:#7b4bc4;--lav:#c9b3d9;--gold:#c9a55f;--gold2:#e3c27f;--ink:#efe4f3;--soft:#c4b3cd;--line:rgba(227,194,127,.25);--card:rgba(255,255,255,.045)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:300 17px/1.7 Jost,'Helvetica Neue',Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#4a2458 0%,var(--plum) 45%,var(--bg) 100%) fixed var(--bg);min-height:100vh;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;margin:0;text-wrap:balance;line-height:1.12}
+em{font-family:'Playfair Display',Georgia,serif;font-style:italic}
+p{margin:0}a{color:var(--gold2)}b{font-weight:500;color:var(--gold2)}
+.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font:500 16px Jost,sans-serif;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--gold),var(--violet));border:0;border-radius:40px;padding:14px 28px;box-shadow:0 8px 30px rgba(201,165,95,.25);cursor:pointer}
+.btn.ghost{background:none;border:1px solid var(--gold2);color:var(--gold2);box-shadow:none}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,30px)}
+.lbl{font-size:14px;color:var(--gold2)}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.s{position:absolute;border-radius:50%;background:#fff;animation:tw 4s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+
+<style>
+.top{text-align:center;padding:44px 0 6px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.top h1{font-size:clamp(34px,7.5vw,52px)}
+.top h1 em{color:var(--gold2);display:block}
+.top .sub{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--lav);font-size:clamp(17px,3.4vw,20px);max-width:36ch}
+.until{font-size:13.5px;padding:5px 14px;border-radius:30px;background:var(--plum3);color:var(--gold2)}
+</style>
+<header class="wrap top">
+  <p class="lbl">A gift from Luana 💜</p>
+  <h1>Your 2027 <em>Soul Message</em></h1>
+  <p class="sub" id="sub"></p>
+  <p class="until" id="until"></p>
+</header>
+
+<!-- EXPIRED -->
+<style>
+.exp{margin:30px auto 0;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+.exp h2{font-size:clamp(28px,6vw,38px)}
+.exp p{max-width:46ch;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.mail{user-select:all;color:var(--gold2)}
+</style>
+<section class="wrap" id="expired" hidden>
+  <div class="panel exp" id="expBox"></div>
+</section>
+
+<main id="live">
+<style>
+.note{margin:24px auto 0;max-width:580px;display:flex;flex-direction:column;gap:12px}
+.note p{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:18px;line-height:1.6;color:#fff}
+.note .sig{font-size:24px;color:var(--gold2);text-align:right}
+</style>
+<section class="wrap" id="noteWrap" hidden>
+  <div class="panel note">
+    <p>Dear one,</p>
+    <p>Thank you for trusting me with your heart this year. Every reading I wrote for you, I held you in the light, and I wanted to give something back that is only for the women I've read for.</p>
+    <p>Inside this box are three cards for your crossing into 2027, a soul signature no one else will receive, and a healing path to show you where your energy wants to go next. Make a tea, light a candle, and open it when you're ready. You can only open it once.</p>
+    <p class="sig">With love, Luana</p>
+  </div>
+</section>
+
+<style>
+.ask{margin:26px auto 0;max-width:460px;text-align:center;display:flex;flex-direction:column;gap:14px}
+.ask h2{font-size:24px}
+.ask p{font-size:15.5px;color:var(--soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.row input{flex:1 1 200px;min-height:48px;font:400 16px Jost,sans-serif;color:#fff;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:30px;padding:0 20px}
+.row input::placeholder{color:#9c8aa6}
+</style>
+<section class="wrap" id="askWrap">
+  <form class="panel ask" id="askForm">
+    <h2>Before you open it</h2>
+    <p>Close your eyes, take three slow breaths, and hold one intention for 2027 in your heart. Then type your first name so Spirit can tune your message to you.</p>
+    <div class="row"><input id="nm" autocomplete="given-name" placeholder="Your first name" maxlength="30" required aria-label="Your first name"><button class="btn" type="submit">I'm ready</button></div>
+  </form>
+</section>
+
+<style>
+.stage{position:relative;height:clamp(340px,72vw,430px);display:grid;place-items:center;margin-top:10px}
+.gift{position:relative;width:min(230px,58vw);aspect-ratio:1/1.02;cursor:pointer;border:0;background:none;padding:0;transition:transform .5s,opacity .6s}
+.gift:not(.open){animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.base{position:absolute;left:6%;right:6%;bottom:0;height:68%;border-radius:6px 6px 12px 12px;background:linear-gradient(160deg,#6d3a80,var(--plum3) 45%,#3a1a46);box-shadow:0 30px 50px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12)}
+.lid{position:absolute;left:0;right:0;top:12%;height:24%;border-radius:8px;background:linear-gradient(160deg,#7b4bc4,#5b2f6b);box-shadow:0 8px 16px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.18);transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .9s;z-index:3}
+.rib{position:absolute;left:43%;width:14%;top:0;bottom:0;background:linear-gradient(90deg,#b8924f,var(--gold2),#b8924f)}
+.bow{position:absolute;left:50%;top:-38%;width:70%;transform:translateX(-50%)}
+.gift.open .lid{transform:translate(28%,-150%) rotate(24deg);opacity:0}
+.glow{position:absolute;left:50%;bottom:52%;width:70%;height:60%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(227,194,127,.75),transparent);opacity:0;transition:opacity .8s .2s;z-index:1;pointer-events:none}
+.gift.open .glow{opacity:1}
+.gift.gone{transform:translateY(60px) scale(.8);opacity:0;pointer-events:none}
+.gift[disabled]{cursor:default;filter:saturate(.6) brightness(.75)}
+.tap{position:absolute;bottom:-2px;left:0;right:0;text-align:center;font-size:14px;color:var(--gold2)}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px var(--gold2);pointer-events:none;animation:fly 1.3s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.deck{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:clamp(8px,3vw,18px);pointer-events:none}
+.card{--w:clamp(96px,27vw,150px);width:var(--w);aspect-ratio:2/3.2;perspective:900px;border:0;background:none;padding:0;cursor:pointer;opacity:0;transform:translateY(120px) scale(.6);transition:transform .9s cubic-bezier(.2,1.2,.4,1),opacity .6s;pointer-events:auto}
+.deck.one .card{--w:clamp(150px,44vw,200px)}
+.card.up{opacity:1;transform:none}
+.in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s}
+.card.flip .in{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid var(--gold2);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 26px rgba(227,194,127,.18)}
+.b{color:var(--gold2);background:radial-gradient(circle,rgba(227,194,127,.18),transparent 60%),repeating-linear-gradient(45deg,rgba(227,194,127,.07) 0 2px,transparent 2px 12px),var(--plum2);display:grid;place-items:center}
+.b svg{width:46%}
+.b small{position:absolute;bottom:8%;left:0;right:0;text-align:center;font-size:clamp(10px,2.6vw,12.5px);line-height:1.3;padding:0 8px}
+.f{transform:rotateY(180deg);background:linear-gradient(170deg,#f6e7c4,#e3c27f 55%,#c9a55f);color:#2a1233;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center}
+.f .k{font-size:clamp(10px,2.4vw,12px);opacity:.8}
+.f .n{font-family:'Playfair Display',Georgia,serif;font-size:clamp(15px,4vw,22px);line-height:1.15}
+.f svg{width:34%}
+.hint{position:absolute;bottom:-2px;left:0;right:0;text-align:center;font-size:14px;color:var(--gold2)}
+</style>
+<section class="wrap" id="boxWrap" hidden>
+  <div class="stage" id="stage">
+    <button class="gift" id="gift" aria-label="Open your gift">
+      <div class="glow"></div>
+      <div class="base"><div class="rib"></div></div>
+      <div class="lid"><div class="rib"></div>
+        <svg class="bow" viewBox="0 0 120 60" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#b8924f"/><stop offset=".5" stop-color="#f1d79e"/><stop offset="1" stop-color="#b8924f"/></linearGradient></defs><path d="M60 52C40 20 8 8 10 34c2 22 34 18 50 18zM60 52c20-32 52-44 50-18-2 22-34 18-50 18z" fill="url(#g)" stroke="#8a6a32" stroke-width="1.5"/><circle cx="60" cy="50" r="8" fill="url(#g)" stroke="#8a6a32" stroke-width="1.5"/></svg>
+      </div>
+    </button>
+    <p class="tap" id="tap">Tap the box to open it</p>
+    <div class="deck" id="deck"></div>
+  </div>
+</section>
+
+<style>
+.again{margin:18px auto 0;max-width:560px;text-align:center;font-size:15px;color:var(--soft)}
+.readings{display:flex;flex-direction:column;gap:18px;padding-top:26px}
+.r{display:flex;flex-direction:column;gap:14px;animation:rise .7s ease-out}
+.r h2{font-size:clamp(26px,5.5vw,34px);color:#fff}
+.r .tag{align-self:flex-start;font-size:13px;padding:3px 12px;border-radius:20px;background:var(--plum3);color:var(--gold2)}
+.r .shift{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--lav);font-size:18px;line-height:1.55;border-left:2px solid var(--gold2);padding-left:16px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.mini{border-radius:14px;background:rgba(91,47,107,.35);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.mini p{font-size:15.5px}
+</style>
+<section class="wrap">
+  <p class="again" id="again" hidden></p>
+  <div class="readings" id="readings" aria-live="polite"></div>
+</section>
+
+<style>
+.sig2{margin-top:22px;display:flex;flex-direction:column;gap:16px;animation:rise .7s ease-out}
+.sig2 h2{font-size:clamp(26px,5.5vw,32px)}
+.sig2 .intro{color:var(--soft);font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.sym{border-radius:16px;padding:16px;background:linear-gradient(160deg,rgba(61,31,71,.9),rgba(42,18,51,.6));border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.sym .v{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:#fff;line-height:1.15}
+.sym p{font-size:15px;color:var(--soft)}
+.code{text-align:center;font-size:14px;color:var(--soft)}
+.code b{letter-spacing:2px}
+</style>
+<section class="wrap" id="sigWrap" hidden><div class="panel sig2" id="sig"></div></section>
+
+<style>
+.share{margin-top:18px;display:flex;flex-direction:column;gap:12px;text-align:center;align-items:center}
+.share h3{font-size:22px;color:#fff}
+.share p{color:var(--soft);font-size:15.5px;max-width:48ch}
+</style>
+<section class="wrap" id="shareWrap" hidden><div class="panel share" id="share"></div></section>
+
+<style>
+.quiz{margin-top:18px;display:flex;flex-direction:column;gap:16px}
+.quiz h2{font-size:clamp(26px,5.5vw,32px)}
+.quiz .q{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:#fff;line-height:1.35}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;font:400 16px/1.45 Jost,sans-serif;color:var(--ink);background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:14px;padding:13px 16px;min-height:48px;cursor:pointer}
+.opt:hover{border-color:var(--gold2)}
+.prog{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--violet));transition:width .4s}
+</style>
+<section class="wrap" id="quizWrap" hidden><div class="panel quiz" id="quiz"></div></section>
+
+<style>
+.path{margin-top:18px;display:flex;flex-direction:column;gap:16px;animation:rise .7s ease-out;background:linear-gradient(160deg,rgba(123,75,196,.28),rgba(42,18,51,.7));border-color:rgba(227,194,127,.45)}
+.path h2{font-size:clamp(28px,6vw,38px);color:#fff}
+.path h2 em{color:var(--gold2)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+ol.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 54px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:'Playfair Display',Georgia,serif;font-size:18px;color:var(--plum);background:var(--gold2)}
+ol.steps li b{display:block;padding-top:6px}
+</style>
+<section class="wrap" id="pathWrap" hidden><div class="panel path" id="path"></div></section>
+
+<style>
+.offer{margin:18px 0 10px;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center;animation:rise .7s ease-out}
+.offer h2{font-size:clamp(26px,5.5vw,34px);max-width:22ch}
+.offer h2 em{color:var(--gold2)}
+.offer>p{max-width:50ch;color:var(--soft)}
+.audio{width:100%;text-align:left;border-radius:18px;padding:20px;background:rgba(0,0,0,.25);border:1px solid var(--line);display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center}
+.flame{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#7b4bc4,#3d1f47);box-shadow:0 0 30px rgba(123,75,196,.6)}
+.flame svg{width:30px}
+.audio h3{font-size:20px;color:#fff;margin-bottom:4px}
+.audio p{font-size:15px;color:var(--soft)}
+.ul{list-style:none;padding:0;margin:0;text-align:left;display:flex;flex-direction:column;gap:8px;width:100%;max-width:520px}
+.ul li{position:relative;padding-left:26px;font-size:16px}
+.ul li::before{content:"✦";position:absolute;left:0;color:var(--gold2)}
+.spots{font-size:14.5px;padding:6px 16px;border-radius:30px;background:var(--gold);color:var(--plum);font-weight:500}
+.fine{font-size:13.5px;color:var(--soft)}
+@media(max-width:480px){.audio{grid-template-columns:1fr;text-align:center}.flame{margin:0 auto}}
+</style>
+<section class="wrap" id="offerWrap" hidden><div class="panel offer" id="offer"></div></section>
+</main>
+
+<style>
+footer{position:relative;z-index:1;text-align:center;padding:36px 20px 60px;color:var(--soft);font-size:14px;display:flex;flex-direction:column;gap:6px}
+footer .n{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:var(--gold2)}
+footer .fine{max-width:60ch;margin:6px auto 0;font-size:12.5px}
+</style>
+<footer>
+  <span class="n">Luana Spirits</span>
+  <span>Psychic love readings · 4,000+ readings since 2019</span>
+  <span>Questions? <span class="mail">luana@luanaspirits.com</span></span>
+  <p class="fine">This gift is for spiritual guidance and reflection. It is not a substitute for medical, psychological, legal or financial advice. Free will always plays a part.</p>
+</footer>
+
+<script src="content.js"></script>
+<script>
+{
+const G=window.GIFT, MODE=document.documentElement.dataset.mode, CLIENT=MODE==='client';
+const CFG=CLIENT?{
+  expires:'2027-01-07T07:59:00Z', untilTxt:'Open until January 6, 11:59 PM PT', key:'ls-gift-2027-client',
+  sub:'A thank-you gift for the women I\'ve read for: three cards, your soul signature and your 2027 healing path.'
+}:{
+  expires:'2027-01-01T07:59:00Z', untilTxt:'Open until December 31, 11:59 PM PT', key:'ls-gift-2027',
+  sub:'One message from Spirit for your year ahead, a soul signature no one else will receive, and your 2027 healing path.'
+};
+const LINKS={firstLight:'https://stan.store/LuanaSpirits/p/the-first-light-reading-public',membership:'https://readings.luanaspirits.com/membership/',skool:'https://www.skool.com/union/',stan:'https://stan.store/LuanaSpirits'};
+const FOUNDING_LEFT=7;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STAR='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l3.5 13L36 20l-12.5 5L20 38l-3.5-13L4 20l12.5-5z" fill="currentColor"/></svg>';
+const FLAME='<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1c2 6 9 9 9 18a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 2 4 3 4-1-4 0-8 2-11z" fill="#c9b3d9"/><path d="M12 14c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-5 1 1 1 2 2 2 0-2-1-3 0-5z" fill="#e3c27f"/></svg>';
+const hash=location.hash.slice(1), PREVIEW=hash==='preview';
+const store={get(){try{return JSON.parse(localStorage.getItem(CFG.key))}catch(e){return null}},set(v){try{localStorage.setItem(CFG.key,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(CFG.key)}catch(e){}}};
+if(hash==='reset')store.clear();
+
+$('stars').innerHTML=Array.from({length:70},()=>{const z=Math.random()*2+1;return `<i class="s" style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${z}px;height:${z}px;animation-delay:${(Math.random()*4).toFixed(2)}s${Math.random()<.2?';background:#e3c27f':''}"></i>`}).join('');
+$('sub').textContent=CFG.sub;$('until').textContent=CFG.untilTxt;
+
+/* ---------- expiry ---------- */
+if(!PREVIEW&&Date.now()>Date.parse(CFG.expires)){
+  $('live').hidden=true;$('until').hidden=true;$('expired').hidden=false;
+  $('expBox').innerHTML=CLIENT
+   ?`<h2>This gift has been <em>received</em></h2><p>The 2027 Soul Message was open until January 6, and the box is now closed. If you opened it, your cards and healing path are still yours to come back to inside the Circle.</p><div class="btns"><a class="btn" href="${LINKS.skool}">Go to The Soul Path Circle</a><a class="btn ghost" href="${LINKS.membership}">The Soul Path Membership</a></div><p>Want to talk about your 2027? Email me at <span class="mail">luana@luanaspirits.com</span></p>`
+   :`<h2>This gift has <em>closed</em></h2><p>The 2027 Soul Message was a limited Christmas gift, open until December 31. If you'd like a message that is only for you, a First Light reading is my gentle, personal way in.</p><div class="btns"><a class="btn" href="${LINKS.firstLight}">Book a First Light reading</a><a class="btn ghost" href="${LINKS.stan}">Free guides &amp; quiz</a></div><p>Or just say hi: <span class="mail">luana@luanaspirits.com</span></p>`;
+}else{run()}
+
+function run(){
+if(CLIENT)$('noteWrap').hidden=false;
+
+/* ---------- unique draw ---------- */
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const code=()=>{const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=c[rnd(c.length)];return s.slice(0,3)+'-'+s.slice(3)};
+function draw(name){
+  return {name,date:new Date().toLocaleDateString('en-CA',{month:'long',day:'numeric',year:'numeric'}),code:code(),
+    cards:CLIENT?[['L',rnd(G.LEAVE.length)],['T',rnd(G.THEME.length)],['S',rnd(G.SPIRIT.length)]]:[['T',rnd(G.THEME.length)]],
+    animal:rnd(G.ANIMAL.length),number:rnd(G.NUMBER.length),crystal:rnd(G.CRYSTAL.length),month:rnd(G.MONTH.length),chakra:rnd(G.CHAKRA.length),path:null,flipped:[]};
+}
+const KIND={L:['What you\'re leaving in 2026','LEAVE'],T:['Your 2027 theme','THEME'],S:['A message from Spirit','SPIRIT']};
+if(!CLIENT)KIND.T[0]='Your 2027 Soul Message';
+const cardOf=([k,i])=>({k:KIND[k][0],...G[KIND[k][1]][i]});
+
+let S=PREVIEW?null:store.get();
+if(S){ // already opened: restore, never redraw
+  $('askWrap').hidden=true;$('again').hidden=false;
+  $('again').innerHTML=`Welcome back, ${esc(S.name)}. You opened your gift on ${esc(S.date)}. This is your message, it stays yours.`;
+  S.cards.forEach((c,i)=>addReading(cardOf(c),i));
+  showAfterCards(true);
+}
+
+$('askForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('nm').value.trim().replace(/\s+/g,' ').slice(0,30);if(!name)return;
+  S=draw(name.charAt(0).toUpperCase()+name.slice(1));if(!PREVIEW)store.set(S);
+  $('askWrap').hidden=true;$('boxWrap').hidden=false;buildDeck();
+  $('boxWrap').scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+function buildDeck(){
+  const deck=$('deck');if(S.cards.length===1)deck.classList.add('one');
+  deck.innerHTML=S.cards.map((c,i)=>{const d=cardOf(c);return `<button class="card" aria-label="Reveal: ${esc(d.k)}"><div class="in"><div class="b">${STAR}<small>${esc(d.k)}</small></div><div class="f"><span class="k">${esc(d.k)}</span>${STAR}<span class="n">${esc(d.n)}</span></div></div></button>`}).join('');
+  [...deck.children].forEach((b,i)=>b.addEventListener('click',()=>reveal(i)));
+}
+function sparks(){const s=$('stage');for(let i=0;i<24;i++){const d=document.createElement('i');d.className='spark';const a=Math.random()*Math.PI*2,r=80+Math.random()*120;d.style.cssText=`left:50%;top:48%;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-40}px`;s.appendChild(d);setTimeout(()=>d.remove(),1400)}}
+$('gift').addEventListener('click',()=>{
+  const g=$('gift');if(g.classList.contains('open'))return;
+  g.classList.add('open');$('tap').hidden=true;sparks();
+  setTimeout(()=>{g.classList.add('gone');[...$('deck').children].forEach((c,i)=>setTimeout(()=>c.classList.add('up'),i*180))},900);
+  setTimeout(()=>{if(S.cards.length===1)reveal(0);else{const h=document.createElement('p');h.className='hint';h.textContent='Tap each card to turn it over';$('stage').appendChild(h)}},1900);
+});
+const shown=new Set();
+function reveal(i){
+  if(shown.has(i))return;shown.add(i);
+  $('deck').children[i].classList.add('flip');
+  const el=addReading(cardOf(S.cards[i]),i);
+  if(shown.size===1)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),600);
+  if(shown.size===S.cards.length){const h=document.querySelector('.hint');if(h)h.remove();setTimeout(()=>showAfterCards(false),700)}
+}
+function addReading(c,i){
+  const el=document.createElement('article');el.className='panel r';el.style.order=i;
+  const greet=i===0?`<p class="lbl">${esc(S.name)}, ${esc(c.k.charAt(0).toLowerCase()+c.k.slice(1))}</p>`:`<p class="lbl">${esc(c.k)}</p>`;
+  el.innerHTML=`${greet}<h2>${esc(c.n)}</h2>${c.tag?`<span class="tag">${esc(c.tag)}</span>`:''}<p>${esc(c.m)}</p>${c.s?`<p class="shift">${esc(c.s)}</p>`:''}<div class="pair"><div class="mini"><b>Journal prompt</b><p>${esc(c.p)}</p></div><div class="mini"><b>Your ritual</b><p>${esc(c.r)}</p></div></div>`;
+  $('readings').appendChild(el);return el;
+}
+
+/* ---------- soul signature ---------- */
+function showAfterCards(restored){
+  const A=G.ANIMAL[S.animal],N=G.NUMBER[S.number],C=G.CRYSTAL[S.crystal],M=G.MONTH[S.month],K=G.CHAKRA[S.chakra];
+  $('sig').innerHTML=`<p class="lbl">Your 2027 soul signature</p><h2>The symbols Spirit chose for ${esc(S.name)}</h2><p class="intro">These were drawn just for you the moment you opened your box. The combination is one of millions, so no one else holds this exact signature. Save it somewhere you'll see it all year.</p>
+  <div class="grid">
+   <div class="sym"><b>Spirit animal</b><span class="v">${esc(A[0])}</span><p>${esc(A[1])}</p></div>
+   <div class="sym"><b>Angel number</b><span class="v">${esc(N[0])}</span><p>${esc(N[1])}</p></div>
+   <div class="sym"><b>Crystal ally</b><span class="v">${esc(C[0])}</span><p>${esc(C[1])}</p></div>
+   <div class="sym"><b>Breakthrough month</b><span class="v">${esc(M[0])}</span><p>${esc(M[1])}</p></div>
+   <div class="sym"><b>Energy centre</b><span class="v">${esc(K[0])}</span><p>${esc(K[1])}</p></div>
+  </div><p class="code">Your soul code: <b>${esc(S.code)}</b></p>`;
+  $('sigWrap').hidden=false;
+  shareBlock();
+  if(S.path)showPath(S.path,true);else quiz();
+}
+function summary(){
+  const cs=S.cards.map(c=>cardOf(c)).map(c=>`${c.k}: ${c.n}`).join('\n');
+  return `My 2027 Soul Message 💜\n${cs}\nSpirit animal: ${G.ANIMAL[S.animal][0]} · Angel number: ${G.NUMBER[S.number][0]} · Crystal: ${G.CRYSTAL[S.crystal][0]} · Breakthrough month: ${G.MONTH[S.month][0]}${S.path?`\nMy healing path: ${G.PATHS[S.path].n}`:''}\nSoul code ${S.code} · from Luana Spirits`;
+}
+function shareBlock(){
+  $('share').innerHTML=CLIENT
+   ?`<p class="lbl">Share your pull</p><h3>Post your cards in the Circle</h3><p>Copy your pull and share it in The Soul Path Circle under the 2027 Soul Message post. Tell us which card hit hardest. I'll be reading every one, and I may reply with a little extra insight for you.</p><div class="btns"><button class="btn" id="cp">Copy my pull</button><a class="btn ghost" href="${LINKS.skool}">Open the Circle</a></div>`
+   :`<p class="lbl">Share your pull</p><h3>Screenshot your card 💜</h3><p>Share it to your stories and tag <b>@luanaspirits</b>, or send it to a friend who needs a message for 2027. The gift box closes December 31.</p><div class="btns"><button class="btn" id="cp">Copy my message</button></div>`;
+  $('shareWrap').hidden=false;
+  $('cp').addEventListener('click',e=>{const b=e.currentTarget;navigator.clipboard.writeText(summary()).then(()=>b.textContent='Copied 💜',()=>b.textContent='Copy not available here')});
+}
+
+/* ---------- healing path quiz ---------- */
+function quiz(){
+  const score={};let q=0;
+  $('quizWrap').hidden=false;
+  const render=()=>{
+    const it=G.QUIZ[q];
+    $('quiz').innerHTML=`<p class="lbl">Your 2027 healing path · question ${q+1} of ${G.QUIZ.length}</p><div class="prog"><i style="width:${q/G.QUIZ.length*100}%"></i></div>${q===0?'<h2>Where is your energy asking to heal?</h2><p style="color:var(--soft);font-size:15.5px">Five quick questions. Answer with the first feeling, not the logical answer.</p>':''}<p class="q">${esc(it.q)}</p><div class="opts">${it.a.map((a,i)=>`<button class="opt" data-i="${i}">${esc(a[0])}</button>`).join('')}</div>`;
+    $('quiz').querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+      const k=it.a[+b.dataset.i][1];score[k]=(score[k]||0)+1+(q===0?.5:0);q++;
+      if(q<G.QUIZ.length)render();else{
+        const p=Object.entries(score).sort((a,b)=>b[1]-a[1])[0][0];
+        S.path=p;if(!PREVIEW)store.set(S);$('quizWrap').hidden=true;showPath(p,false);
+      }
+    }));
+  };render();
+}
+function showPath(p,restored){
+  const P=G.PATHS[p];
+  $('path').innerHTML=`<p class="lbl">${esc(S.name)}, your 2027 healing path</p><h2>${esc(P.n.replace(/^The /,'The '))} <em>${esc(P.sub)}</em></h2><p>${esc(P.what)}</p>
+   <div class="facts"><div class="mini"><b>The wound underneath</b><p>${esc(P.wound)}</p></div><div class="mini"><b>Where it lives</b><p>${esc(P.chakra)} chakras</p></div></div>
+   <p class="lbl">Your 90-day path into 2027</p>
+   <ol class="steps"><li><b>January</b>${esc(P.m1)}</li><li><b>February</b>${esc(P.m2)}</li><li><b>March</b>${esc(P.m3)}</li></ol>`;
+  $('pathWrap').hidden=false;
+  offer(P);
+  if(!restored)setTimeout(()=>$('pathWrap').scrollIntoView({behavior:'smooth',block:'start'}),200);
+}
+
+/* ---------- the offer ---------- */
+function offer(P){
+  const audio=`<div class="audio"><div class="flame">${FLAME}</div><div><h3>Violet Flame 2027 Timeline Activation</h3><p>Tuned to ${esc(P.n)}. ${esc(P.clear)} About 15 minutes, a guided energy healing and meditation in my voice.</p></div></div>`;
+  $('offer').innerHTML=CLIENT
+   ?`<p class="lbl">Your gift, ${esc(S.name)}</p><h2>Your activation is <em>waiting for you</em></h2>${audio}<p class="fine">The recording arrives inside The Soul Path Circle by December 15. Listen with headphones, ideally before January 6.</p>
+     <h2 style="margin-top:14px">Walk this path <em>with me</em> in 2027</h2><p>${esc(P.deeper)} The Soul Path Membership is how I support a small group of women one to one, all year.</p>
+     <ul class="ul"><li>Month 1: your Union Blueprint, a 12-month reading of your path and connection ($555 on its own), with your 2027 forecast woven in</li><li>A personal written reading or energy healing every month, built around what you need</li><li>Reach out between sessions to reflect, and swap a month for a 1:1 call from month 2</li><li>Everything in The Soul Path Circle, including the live Q&amp;A calls</li></ul>
+     <span class="spots">Founding rate CA$333/month · only 10 founding spots, ever</span>
+     <div class="btns"><a class="btn" href="${LINKS.membership}">Explore the Soul Path Membership</a></div>
+     <p class="fine">3-month minimum, then month to month. Not sure if it's right for you? Email me at <span class="mail">luana@luanaspirits.com</span> and tell me what came up in your cards.</p>`
+   :`<p class="lbl">A Christmas gift for you, ${esc(S.name)}</p><h2>Go deeper with a <em>First Light</em> reading</h2><p>Your cards show the collective energy. ${esc(P.deeper.replace('In a 1:1 reading','In a First Light reading'))}</p>
+     ${audio}
+     <ul class="ul"><li>A personal written reading, channeled for you, no tools</li><li>Book by December 31 and the Violet Flame 2027 Timeline Activation is my gift to you</li><li>A free healing resource matched to what comes through</li></ul>
+     <div class="btns"><a class="btn" href="${LINKS.firstLight}">Book First Light</a></div>
+     <p class="fine">Christmas bonus ends December 31, 11:59 PM PT. Questions? <span class="mail">luana@luanaspirits.com</span></p>`;
+  $('offerWrap').hidden=false;
+}
+}
+}
+</script>
+</body>
+</html>
